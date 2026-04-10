@@ -1,0 +1,35 @@
+﻿<Window x:Class="Dat154_oblig3_wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Dat154_oblig3_wpf"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        Loaded="Window_Loaded">
+
+    
+    <Grid Margin="0,43,0,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="63*"/>
+            <ColumnDefinition Width="137*"/>
+        </Grid.ColumnDefinitions>
+        <ListView Name="studentList" ItemsSource="{Binding}" Grid.ColumnSpan="2">
+            <ListView.View>
+                <GridView>
+                    <GridView.Columns>
+                        <GridViewColumn Width="100" Header="Student" DisplayMemberBinding="{Binding Path=Studentname}"/>
+                        <GridViewColumn Width="100" Header="ID" DisplayMemberBinding="{Binding Path=Id}"/>
+                        <GridViewColumn Width="100" Header="Alder" DisplayMemberBinding="{Binding Path=Studentage}"/>
+                    </GridView.Columns>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <TextBox Name="searchField" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="0,-23,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="140"/>
+        <Button Name="searchButton" Content="Search" HorizontalAlignment="Left" Margin="140,-23,0,0" VerticalAlignment="Top" Height="18" Click="searchButton_Click"/>
+        <Button Name="opg2vindu" Grid.Column="1" Content="Opg2" HorizontalAlignment="Left" Margin="148,-34,0,0" VerticalAlignment="Top" Click="opg2vindu_Click"/>
+        <Button Name="opg3vindu" Grid.Column="1" Content="Opg3" HorizontalAlignment="Left" Margin="187,-34,0,0" VerticalAlignment="Top" Click="opg3vindu_Click"/>
+        <Button Name="opg4vindu" Grid.Column="1" Content="Opg4" HorizontalAlignment="Left" Margin="226,-34,0,0" VerticalAlignment="Top" Click="opg4vindu_Click"/>
+        <Button Name="opg5vindu" Grid.Column="1" Content="Opg5" HorizontalAlignment="Left" Margin="265,-34,0,0" VerticalAlignment="Top" Click="opg5vindu_Click"/>
+    </Grid>
+</Window>

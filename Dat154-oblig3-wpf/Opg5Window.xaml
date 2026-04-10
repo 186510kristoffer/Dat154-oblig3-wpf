@@ -1,0 +1,46 @@
+﻿<Window x:Class="Dat154_oblig3_wpf.Opg5Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Dat154_oblig3_wpf"
+        mc:Ignorable="d"
+        Title="Opg5Window" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+            <Label Content="1. Velg kurs å administrere:" FontWeight="Bold" />
+            <ComboBox Name="courseComboBox" DisplayMemberPath="Coursename" SelectionChanged="courseComboBox_SelectionChanged" Margin="0,0,0,20"/>
+
+            <Label Content="                 LEGG TIL STUDENT" />
+
+            <Label Content="Velg student:" />
+            <ComboBox Name="studentComboBox" DisplayMemberPath="Studentname" Margin="0,0,0,5"/>
+
+            <Label Content="Velg karakter:" />
+            <ComboBox Name="gradeComboBox" Margin="0,0,0,10"/>
+
+            <Button Name="btnAdd" Content="Legg til i kurs" Height="30" Click="btnAdd_Click" Margin="0,0,0,30"/>
+
+
+            <Label Content="                  FJERN STUDENT"/>
+            <Label Content="(Klikk på en student i listen til høyre først)" FontStyle="Italic" FontSize="10" />
+            <Button Name="btnRemove" Content="Fjern valgt student fra kurs" Height="30" Click="btnRemove_Click"/>
+        </StackPanel>
+
+        <ListView Name="currentStudentsList" Grid.Column="1">
+            <ListView.View>
+                <GridView>
+                    <GridView.Columns>
+                        <GridViewColumn Width="250" Header="Student i valgt kurs" DisplayMemberBinding="{Binding Path=Student.Studentname}"/>
+                        <GridViewColumn Width="100" Header="Karakter" DisplayMemberBinding="{Binding Path=Grade1}"/>
+                    </GridView.Columns>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Window>

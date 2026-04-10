@@ -1,0 +1,30 @@
+﻿<Window x:Class="Dat154_oblig3_wpf.Opg2Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Oppgave 2" Height="450" Width="800">
+
+    <Grid Margin="10">
+
+        <StackPanel Width="200" HorizontalAlignment="Left">
+            <Label Content="Velg kurs for å se karakterer:" />
+
+            <ComboBox Name="courseComboBox" Height="25" Margin="0,0,0,10" 
+                      DisplayMemberPath="Coursename" 
+                      SelectionChanged="courseComboBox_SelectionChanged" />
+        </StackPanel>
+
+
+        <ListView Name="courseGradeList" Margin="220,0,0,0">
+            <ListView.View>
+                <GridView>
+                    <GridView.Columns>
+                        <GridViewColumn Width="200" Header="Student" DisplayMemberBinding="{Binding Path=Student.Studentname}"/>
+
+                        <GridViewColumn Width="100" Header="Karakter" DisplayMemberBinding="{Binding Path=Grade1}"/>
+                    </GridView.Columns>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+    </Grid>
+</Window>
